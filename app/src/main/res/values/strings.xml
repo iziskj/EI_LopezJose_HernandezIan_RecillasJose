@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">EP3_LopezJose_HernandezIan_RecillasJose</string>
+    <string name="facebook_app_id">1575153414377601</string>
+    <string name="fb_login_protocol_scheme">fb1575153414377601</string>
+    <string name="facebook_client_token">c21c00661978b3d44e097a0c2895913d</string>
 </resources>

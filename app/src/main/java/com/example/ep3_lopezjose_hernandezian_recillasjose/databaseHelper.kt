@@ -4,86 +4,133 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.example.ep3_lopezjose_hernandezian_recillasjose.mode.Empanada
 
-//Crear clase DatabaseHelper que hereda de la clase SQLite
 class DatabaseHelper(context: Context) : SQLiteOpenHelper(
     context,
     DATABASE_NAME,
     null,
     DATABASE_VERSION
 ) {
-    //Datos de la base de datos ffff
-    companion object{
-        //Información de la BD
+    companion object {
         private const val DATABASE_NAME = "Musica.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
 
-        //Información de las tablas en la BD
+        // Tabla Usuarios
         private const val TABLE_USUARIOS = "usuarios"
         private const val COL_ID = "id"
         private const val COL_NOMBRE = "nombre"
         private const val COL_CORREO = "correo"
         private const val COL_PASSWORD = "password"
+
+        // Tabla Favoritos
+        private const val TABLE_FAVORITOS = "favoritos"
+        private const val COL_FAV_ID = "id_receta"
+        private const val COL_FAV_NOMBRE = "nombre"
+        private const val COL_FAV_PAIS = "pais"
+        private const val COL_FAV_IMAGEN = "imagen"
     }
-    //MÉTODO ONCREATE - Para crear la bd
+
     override fun onCreate(db: SQLiteDatabase?) {
-        //Crear la tabla
         val crearTablaUsuarios = """
             CREATE TABLE $TABLE_USUARIOS(
-            $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-            $COL_NOMBRE TEXT NOT NULL,
-            $COL_CORREO TEXT NOT NULL,
-            $COL_PASSWORD TEXT NOT NULL
+                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_NOMBRE TEXT NOT NULL,
+                $COL_CORREO TEXT NOT NULL,
+                $COL_PASSWORD TEXT NOT NULL
             )
         """.trimIndent()
-        //Crear tabla de usuarios
+
+        val crearTablaFavoritos = """
+            CREATE TABLE $TABLE_FAVORITOS(
+                $COL_FAV_ID TEXT PRIMARY KEY,
+                $COL_FAV_NOMBRE TEXT NOT NULL,
+                $COL_FAV_PAIS TEXT NOT NULL,
+                $COL_FAV_IMAGEN TEXT NOT NULL
+            )
+        """.trimIndent()
+
         db?.execSQL(crearTablaUsuarios)
+        db?.execSQL(crearTablaFavoritos)
     }
-    //MÉTODO ONUPGRADE
+
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
         db?.execSQL("DROP TABLE IF EXISTS $TABLE_USUARIOS")
+        db?.execSQL("DROP TABLE IF EXISTS $TABLE_FAVORITOS")
         onCreate(db)
     }
-    //MÉTODO PARA REGISTRAR UN USUARIO
-    fun registrarUsuario(nombre : String, correo : String, password : String) : Boolean{
-        //Crear variable para escribir en la BD
+
+    // --- MÉTODOS DE USUARIOS ---
+    fun registrarUsuario(nombre: String, correo: String, password: String): Boolean {
         val db = writableDatabase
-        //Insertar los datos
         val datos = ContentValues().apply {
             put(COL_NOMBRE, nombre)
             put(COL_CORREO, correo)
             put(COL_PASSWORD, password)
         }
-        //Ejecutar inserción de datos
         val resultado = db.insert(TABLE_USUARIOS, null, datos)
-        //Cerrar conexión de la BD
         db.close()
-        //Regresar el valor obtenido de la inserción (Verdadero o falso)
         return resultado != -1L
-
     }
 
-    //MÉTODO PARA INICIAR SESIÓN (CONSULTA) 13/ 10 / 2026 Martes
-    fun iniciarSesion(correo: String, password: String) : Boolean{
-        //Variable que lee la base de datos
+    fun iniciarSesion(correo: String, password: String): Boolean {
         val db = readableDatabase
-        //Crear consulta
-        val query_sql = """         
-            SELECT * FROM ${TABLE_USUARIOS}
-            WHERE ${COL_CORREO} = ? AND ${COL_PASSWORD} = ?
-        """.trimIndent()
-
-        //Crear un cursor que permite recorrer todos los registros
-        val cursor = db.rawQuery(
-            query_sql, arrayOf(correo, password)
-        )
-
-        //Verificar cuantos resultados encuntra el cursor
+        val querySql = "SELECT * FROM $TABLE_USUARIOS WHERE $COL_CORREO = ? AND $COL_PASSWORD = ?"
+        val cursor = db.rawQuery(querySql, arrayOf(correo, password))
         val usuarioEncontrado = cursor.count > 0
-
         cursor.close()
         db.close()
-
         return usuarioEncontrado
+    }
+
+    // --- MÉTODOS CRUD DE FAVORITOS ---
+    fun agregarFavorito(idReceta: String, nombre: String, pais: String, imagen: String): Boolean {
+        val db = writableDatabase
+        val datos = ContentValues().apply {
+            put(COL_FAV_ID, idReceta)
+            put(COL_FAV_NOMBRE, nombre)
+            put(COL_FAV_PAIS, pais)
+            put(COL_FAV_IMAGEN, imagen)
+        }
+        val resultado = db.insertWithOnConflict(TABLE_FAVORITOS, null, datos, SQLiteDatabase.CONFLICT_REPLACE)
+        db.close()
+        return resultado != -1L
+    }
+
+    fun eliminarFavorito(idReceta: String): Boolean {
+        val db = writableDatabase
+        val filasEliminadas = db.delete(TABLE_FAVORITOS, "$COL_FAV_ID = ?", arrayOf(idReceta))
+        db.close()
+        return filasEliminadas > 0
+    }
+
+    fun esFavorito(idReceta: String): Boolean {
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT 1 FROM $TABLE_FAVORITOS WHERE $COL_FAV_ID = ?", arrayOf(idReceta))
+        val existe = cursor.count > 0
+        cursor.close()
+        db.close()
+        return existe
+    }
+
+    fun obtenerFavoritos(): List<Map<String, String>> {
+        val lista = mutableListOf<Map<String, String>>()
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM $TABLE_FAVORITOS", null)
+
+        if (cursor.moveToFirst()) {
+            do {
+                val item = mapOf(
+                    "id" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_ID)),
+                    "nombre" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_NOMBRE)),
+                    "pais" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_PAIS)),
+                    "imagen" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_IMAGEN))
+                )
+                lista.add(item)
+            } while (cursor.moveToNext())
+        }
+        cursor.close()
+        db.close()
+        return lista
     }
 }
