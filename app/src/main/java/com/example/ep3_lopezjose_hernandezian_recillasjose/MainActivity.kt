@@ -94,7 +94,8 @@ class MainActivity : AppCompatActivity() {
         val pass = etPassword.text.toString().trim()
 
         if (correo.isEmpty() || pass.isEmpty()) {
-            Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Completa todos los campos",
+                Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -106,7 +107,8 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "Bienvenido", Toast.LENGTH_SHORT).show()
             irAHome()
         } else {
-            Toast.makeText(this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Credenciales incorrectas",
+                Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -114,10 +116,12 @@ class MainActivity : AppCompatActivity() {
         val credencial = FacebookAuthProvider.getCredential(token.token)
         auth.signInWithCredential(credencial).addOnCompleteListener(this) { task ->
             if (task.isSuccessful) {
-                Toast.makeText(this, "Bienvenido ${auth.currentUser?.displayName}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Bienvenido ${auth.currentUser?.displayName}",
+                    Toast.LENGTH_SHORT).show()
                 irAHome()
             } else {
-                Toast.makeText(this, "Error al autenticar con Firebase", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Error al autenticar con Firebase",
+                    Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -126,10 +130,12 @@ class MainActivity : AppCompatActivity() {
         val credencialFirebase = GoogleAuthProvider.getCredential(idToken, null)
         auth.signInWithCredential(credencialFirebase).addOnCompleteListener(this) { inicio ->
             if (inicio.isSuccessful) {
-                Toast.makeText(this, "Bienvenido ${auth.currentUser?.displayName}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Bienvenido ${auth.currentUser?.displayName}",
+                    Toast.LENGTH_SHORT).show()
                 irAHome()
             } else {
-                Toast.makeText(this, "Error al iniciar con Firebase", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Error al iniciar con Firebase",
+                    Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -146,15 +152,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun iniciarSesionGoogle() {
-        val inicioGoogle = GetSignInWithGoogleOption.Builder(getString(R.string.default_web_client_id)).build()
+        val inicioGoogle = GetSignInWithGoogleOption.Builder(getString
+            (R.string.default_web_client_id)).build()
         val solicitud = GetCredentialRequest.Builder().addCredentialOption(inicioGoogle).build()
 
         lifecycleScope.launch {
             try {
-                val resultado = credentialManager.getCredential(context = this@MainActivity, request = solicitud)
+                val resultado = credentialManager.getCredential(context =
+                    this@MainActivity, request = solicitud)
                 procesarCredencial(resultado.credential)
             } catch (e: GetCredentialException) {
-                Toast.makeText(this@MainActivity, "Error al iniciar con Google", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity,
+                    "Error al iniciar con Google", Toast.LENGTH_SHORT).show()
             }
         }
     }

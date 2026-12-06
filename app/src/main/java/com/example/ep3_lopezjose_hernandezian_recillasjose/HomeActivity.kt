@@ -80,7 +80,8 @@ class HomeActivity : AppCompatActivity(), SensorEventListener {
         super.onResume()
         bottomNavigation.selectedItemId = R.id.nav_inicio
         sensorLuz?.let {
-            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
+            sensorManager.registerListener(this, it, SensorManager
+                .SENSOR_DELAY_NORMAL)
         }
     }
 
@@ -104,7 +105,8 @@ class HomeActivity : AppCompatActivity(), SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
     private fun aplicarTemaVisual(oscuro: Boolean) {
-        val colorFondo = if (oscuro) Color.parseColor("#101818") else Color.parseColor("#F5F5F5")
+        val colorFondo = if (oscuro) Color.parseColor("#101818")
+        else Color.parseColor("#F5F5F5")
         val colorTexto = if (oscuro) Color.WHITE else Color.parseColor("#101818")
 
         mainLayout.setBackgroundColor(colorFondo)

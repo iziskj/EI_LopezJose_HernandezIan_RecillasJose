@@ -108,7 +108,8 @@ class DetailsActivity : AppCompatActivity() {
             val nombre = "Favoritos Empanadas"
             val descripcion = "Notificaciones al guardar recetas en favoritos"
             val importancia = NotificationManager.IMPORTANCE_DEFAULT
-            val canal = NotificationChannel(CHANNEL_ID, nombre, importancia).apply {
+            val canal = NotificationChannel(CHANNEL_ID, nombre, importancia)
+                .apply {
                 description = descripcion
             }
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -118,8 +119,10 @@ class DetailsActivity : AppCompatActivity() {
 
     private fun mostrarNotificacionFavorito(nombreReceta: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 101)
+            if (ActivityCompat.checkSelfPermission(this, Manifest.permission
+                .POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest
+                    .permission.POST_NOTIFICATIONS), 101)
                 return
             }
         }
@@ -132,7 +135,8 @@ class DetailsActivity : AppCompatActivity() {
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
 
-        NotificationManagerCompat.from(this).notify(System.currentTimeMillis().toInt(), builder.build())
+        NotificationManagerCompat.from(this).notify(System.currentTimeMillis()
+            .toInt(), builder.build())
     }
 
     private fun obtenerDetallesCompletos(idReceta: String) {

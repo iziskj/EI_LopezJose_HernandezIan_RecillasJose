@@ -16,7 +16,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EP3_LopezJose_HernandezIan_RecillasJose">
 
-        <!-- Configuración obligatoria del SDK de Facebook -->
+        <!-- Configuración del SDK de Facebook -->
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />
@@ -39,7 +39,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Actividades de tu aplicación -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

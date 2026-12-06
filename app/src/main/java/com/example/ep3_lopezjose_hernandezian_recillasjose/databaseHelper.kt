@@ -15,14 +15,12 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(
     companion object {
         private const val DATABASE_NAME = "Musica.db"
         private const val DATABASE_VERSION = 2
-
         // Tabla Usuarios
         private const val TABLE_USUARIOS = "usuarios"
         private const val COL_ID = "id"
         private const val COL_NOMBRE = "nombre"
         private const val COL_CORREO = "correo"
         private const val COL_PASSWORD = "password"
-
         // Tabla Favoritos
         private const val TABLE_FAVORITOS = "favoritos"
         private const val COL_FAV_ID = "id_receta"
@@ -92,21 +90,24 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(
             put(COL_FAV_PAIS, pais)
             put(COL_FAV_IMAGEN, imagen)
         }
-        val resultado = db.insertWithOnConflict(TABLE_FAVORITOS, null, datos, SQLiteDatabase.CONFLICT_REPLACE)
+        val resultado = db.insertWithOnConflict(TABLE_FAVORITOS,
+            null, datos, SQLiteDatabase.CONFLICT_REPLACE)
         db.close()
         return resultado != -1L
     }
 
     fun eliminarFavorito(idReceta: String): Boolean {
         val db = writableDatabase
-        val filasEliminadas = db.delete(TABLE_FAVORITOS, "$COL_FAV_ID = ?", arrayOf(idReceta))
+        val filasEliminadas = db.delete(TABLE_FAVORITOS, "$COL_FAV_ID = ?",
+            arrayOf(idReceta))
         db.close()
         return filasEliminadas > 0
     }
 
     fun esFavorito(idReceta: String): Boolean {
         val db = readableDatabase
-        val cursor = db.rawQuery("SELECT 1 FROM $TABLE_FAVORITOS WHERE $COL_FAV_ID = ?", arrayOf(idReceta))
+        val cursor = db.rawQuery("SELECT 1 FROM $TABLE_FAVORITOS WHERE $COL_FAV_ID = ?",
+            arrayOf(idReceta))
         val existe = cursor.count > 0
         cursor.close()
         db.close()
@@ -121,10 +122,14 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(
         if (cursor.moveToFirst()) {
             do {
                 val item = mapOf(
-                    "id" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_ID)),
-                    "nombre" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_NOMBRE)),
-                    "pais" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_PAIS)),
-                    "imagen" to cursor.getString(cursor.getColumnIndexOrThrow(COL_FAV_IMAGEN))
+                    "id" to cursor.getString(cursor.
+                    getColumnIndexOrThrow(COL_FAV_ID)),
+                    "nombre" to cursor.getString(cursor.
+                    getColumnIndexOrThrow(COL_FAV_NOMBRE)),
+                    "pais" to cursor.getString(cursor.
+                    getColumnIndexOrThrow(COL_FAV_PAIS)),
+                    "imagen" to cursor.getString(cursor.
+                    getColumnIndexOrThrow(COL_FAV_IMAGEN))
                 )
                 lista.add(item)
             } while (cursor.moveToNext())
