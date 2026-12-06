@@ -59,7 +59,6 @@ class MainActivity : AppCompatActivity() {
         credentialManager = CredentialManager.create(this)
         callbackManager = CallbackManager.Factory.create()
 
-        // Configurar Callback de Facebook
         LoginManager.getInstance().registerCallback(callbackManager, object : FacebookCallback<LoginResult> {
             override fun onSuccess(result: LoginResult) {
                 autenticarConFacebook(result.accessToken)
@@ -100,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (dbHelper.iniciarSesion(correo, pass)) {
-            // Guardar sesión local activa
+            //Guardar la sesión local activa
             val prefs = getSharedPreferences("SesionApp", Context.MODE_PRIVATE)
             prefs.edit().putBoolean("sesion_local", true).apply()
 

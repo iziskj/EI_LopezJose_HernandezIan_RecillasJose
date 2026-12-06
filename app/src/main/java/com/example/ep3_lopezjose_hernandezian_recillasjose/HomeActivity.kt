@@ -64,7 +64,7 @@ class HomeActivity : AppCompatActivity(), SensorEventListener {
         contenedorColombia = findViewById(R.id.contenedorColombia)
         contenedorArgentina = findViewById(R.id.contenedorArgentina)
 
-        // Inicializar sensor de luz
+        //sensor
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         sensorLuz = sensorManager.getDefaultSensor(Sensor.TYPE_LIGHT)
 
@@ -92,7 +92,7 @@ class HomeActivity : AppCompatActivity(), SensorEventListener {
     override fun onSensorChanged(event: SensorEvent?) {
         if (event?.sensor?.type == Sensor.TYPE_LIGHT) {
             val lux = event.values[0]
-            // Si la luz ambiental es muy baja (< 20 lux), activa modo oscuro
+            //Si la luz ambiental es muy baja activa modo oscuro
             val activarOscuro = lux < 20f
             if (activarOscuro != esModoOscuro) {
                 esModoOscuro = activarOscuro
@@ -178,12 +178,12 @@ class HomeActivity : AppCompatActivity(), SensorEventListener {
         bottomNavigation.selectedItemId = R.id.nav_inicio
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_inicio -> true // No hace nada porque ya estás en Inicio
+                R.id.nav_inicio -> true
                 R.id.nav_favoritos -> {
                     startActivity(Intent(this, FavoritesActivity::class.java))
                     true
                 }
-                R.id.nav_cerrarsesion -> { // Verifica que este ID coincida con tu menu_botton.xml
+                R.id.nav_cerrarsesion -> {
                     cerrarSesion()
                     true
                 }

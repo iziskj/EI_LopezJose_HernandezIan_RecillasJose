@@ -69,26 +69,22 @@ class DetailsActivity : AppCompatActivity() {
             .load(imagen)
             .into(imgPortadaDetalle)
 
-        // Consultar en SQLite si la receta ya está guardada en favoritos
         esFavorito = dbHelper.esFavorito(idReceta)
         actualizarIconoFavorito()
 
         btnFavorito.setOnClickListener {
             if (esFavorito) {
-                // Eliminar de SQLite
                 if (dbHelper.eliminarFavorito(idReceta)) {
                     esFavorito = false
                     actualizarIconoFavorito()
                     Toast.makeText(this, "Eliminado de favoritos", Toast.LENGTH_SHORT).show()
                 }
             } else {
-                // Guardar en SQLite
                 if (dbHelper.agregarFavorito(idReceta, nombre, pais, imagen)) {
                     esFavorito = true
                     actualizarIconoFavorito()
                     Toast.makeText(this, "Guardado en recetas favoritas", Toast.LENGTH_SHORT).show()
 
-                    // Mostrar notificación local únicamente al guardar
                     mostrarNotificacionFavorito(nombre)
                 }
             }

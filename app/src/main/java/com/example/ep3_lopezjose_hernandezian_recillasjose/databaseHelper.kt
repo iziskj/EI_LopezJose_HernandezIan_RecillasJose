@@ -83,7 +83,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(
         return usuarioEncontrado
     }
 
-    // --- MÉTODOS CRUD DE FAVORITOS ---
+    //Metodo crud de favoritos
     fun agregarFavorito(idReceta: String, nombre: String, pais: String, imagen: String): Boolean {
         val db = writableDatabase
         val datos = ContentValues().apply {

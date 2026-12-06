@@ -76,7 +76,7 @@
             android:layout_marginHorizontal="20dp"
             android:layout_marginTop="8dp"
             android:lineSpacingExtra="4dp"
-            android:text="Cargando ingredientes..."
+            android:text="Cargando ingredientes...."
             android:textColor="#E0E0E0"
             android:textSize="14sp" />
 

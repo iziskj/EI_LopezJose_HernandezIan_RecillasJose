@@ -53,7 +53,6 @@ class FavoritesActivity : AppCompatActivity() {
             tvSinFavoritos.visibility = View.VISIBLE
             return
         }
-
         tvSinFavoritos.visibility = View.GONE
 
         for (receta in listaFavoritos) {
@@ -62,7 +61,6 @@ class FavoritesActivity : AppCompatActivity() {
             val pais = receta["pais"] ?: ""
             val imagen = receta["imagen"] ?: ""
 
-            // Tarjeta contenedora
             val card = CardView(this).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -105,7 +103,7 @@ class FavoritesActivity : AppCompatActivity() {
             }
 
             val btnQuitar = Button(this).apply {
-                text = "Quitar"
+                text = "Eliminar"
                 setBackgroundColor(Color.parseColor("#FF6347"))
                 setTextColor(Color.WHITE)
                 setOnClickListener {
@@ -116,7 +114,6 @@ class FavoritesActivity : AppCompatActivity() {
                 }
             }
 
-            // Al dar clic en la receta, abrir activity_details
             fila.setOnClickListener {
                 val intent = Intent(this, DetailsActivity::class.java)
                 intent.putExtra("ID_RECETA", id)
@@ -125,7 +122,6 @@ class FavoritesActivity : AppCompatActivity() {
                 intent.putExtra("IMAGEN_RECETA", imagen)
                 startActivity(intent)
             }
-
             columnaTexto.addView(tvNombre)
             columnaTexto.addView(tvPais)
             fila.addView(img)
@@ -146,7 +142,7 @@ class FavoritesActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_favoritos -> true
-                R.id.nav_cerrarsesion -> { // Verifica que este ID coincida con tu menu_botton.xml
+                R.id.nav_cerrarsesion -> {
                     FirebaseAuth.getInstance().signOut()
                     LoginManager.getInstance().logOut()
                     getSharedPreferences("SesionApp", Context.MODE_PRIVATE).edit().clear().apply()
